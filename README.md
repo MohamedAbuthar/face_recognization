@@ -1,50 +1,63 @@
-# Welcome to your Expo app 👋
+# Face Recognition Attendance App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A complete React Native application for employee attendance tracking using face recognition technology.
 
-## Get started
+## Features
 
-1. Install dependencies
+- ✅ **User Registration**: Register employees with face capture
+- ✅ **Face Recognition**: Real-time face detection and recognition
+- ✅ **Attendance Tracking**: Check-in and check-out functionality
+- ✅ **Firebase Backend**: Secure cloud storage and authentication
+- ✅ **MediaPipe Integration**: Advanced face recognition pipeline
 
+## Quick Start
+
+1. **Install dependencies:**
    ```bash
    npm install
    ```
 
-2. Start the app
+2. **Set up Firebase:**
+   - Create a Firebase project
+   - Enable Authentication (Anonymous), Firestore, and Storage
+   - Update `config/firebase.ts` with your Firebase credentials
 
+3. **Run the app:**
    ```bash
-   npx expo start
+   npm start
    ```
 
-In the output, you'll find options to open the app in a
+For detailed setup instructions, see [SETUP.md](./SETUP.md).
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Project Structure
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+Face_recognition/
+├── app/
+│   ├── (tabs)/
+│   │   ├── register.tsx      # User registration screen
+│   │   └── recognize.tsx     # Face recognition screen
+│   └── _layout.tsx
+├── components/
+│   └── UserRecognitionDialog.tsx  # Recognition popup dialog
+├── config/
+│   └── firebase.ts           # Firebase configuration
+├── services/
+│   ├── firebaseService.ts    # Firestore operations
+│   ├── faceRecognitionService.ts  # Face embedding & matching
+│   ├── attendanceService.ts  # Attendance logic
+│   └── cameraService.ts      # Camera utilities
+└── package.json
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Technologies Used
 
-## Learn more
+- **React Native** with Expo
+- **Firebase** (Auth, Firestore, Storage)
+- **MediaPipe** (Face Recognition)
+- **TensorFlow.js** (Model inference)
+- **Expo Camera** (Camera access)
 
-To learn more about developing your project with Expo, look at the following resources:
+## License
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+MIT
